@@ -60,6 +60,7 @@ resource "azurerm_linux_virtual_machine" "origin" {
   size                            = var.origin_vm_size
   admin_username                  = var.admin_username
   disable_password_authentication = true
+  allow_extension_operations      = false
   network_interface_ids           = [azurerm_network_interface.origin.id]
   custom_data                     = local.origin_cloud_init
   tags                            = local.common_tags
@@ -109,6 +110,7 @@ resource "azurerm_linux_virtual_machine" "connector" {
   size                            = var.connector_vm_size
   admin_username                  = var.admin_username
   disable_password_authentication = true
+  allow_extension_operations      = false
   network_interface_ids           = [azurerm_network_interface.connector[count.index].id]
   custom_data                     = local.connector_cloud_init
   tags                            = local.common_tags

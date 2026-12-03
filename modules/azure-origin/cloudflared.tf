@@ -1,4 +1,7 @@
 resource "azurerm_key_vault" "this" {
+  #checkov:skip=CKV_AZURE_110:Purge protection is enabled in staging/prod and configurable in dev for ephemeral teardown.
+  #checkov:skip=CKV_AZURE_42:Soft-delete retention is 7 days; purge protection is enabled in staging/prod.
+  #checkov:skip=CKV_AZURE_189:Protected via network_acls default_action=Deny so CI runners can bootstrap secrets without a VNet runner.
   name                       = local.kv_name
   location                   = azurerm_resource_group.this.location
   resource_group_name        = azurerm_resource_group.this.name
@@ -8,16 +11,23 @@ resource "azurerm_key_vault" "this" {
   soft_delete_retention_days = 7
   purge_protection_enabled   = var.key_vault_purge_protection
   tags                       = local.common_tags
+
+  network_acls {
+    default_action = "Deny"
+    bypass         = "AzureServices"
+  }
 }
 
 resource "azurerm_key_vault_secret" "tunnel_token" {
-  name         = "cloudflare-tunnel-token"
-  value        = var.tunnel_token
-  key_vault_id = azurerm_key_vault.this.id
-  tags         = local.common_tags
+  name            = "cloudflare-tunnel-token"
+  value           = var.tunnel_token
+  content_type    = "text/plain"
+  expiration_date = timeadd(timestamp(), "8760h")
+  key_vault_id    = azurerm_key_vault.this.id
+  tags            = local.common_tags
 
   lifecycle {
-    ignore_changes = [value]
+    ignore_changes = [value, expiration_date]
   }
 }
 
