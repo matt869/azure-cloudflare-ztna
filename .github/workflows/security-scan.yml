@@ -1,0 +1,58 @@
+name: Security & Policy Scan
+
+on:
+  pull_request:
+    branches: [main, master]
+  push:
+    branches: [main, master]
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  tflint:
+    name: TFLint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: terraform-linters/setup-tflint@v4
+        with:
+          tflint_version: latest
+      - name: Run TFLint across modules and environments
+        run: |
+          tflint --init
+          tflint --recursive
+
+  checkov:
+    name: Checkov IaC Security Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Checkov
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: .
+          framework: terraform
+          soft_fail: false
+          quiet: true
+
+  shellcheck:
+    name: ShellCheck & YAML Validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run ShellCheck on scripts and integration tests
+        run: shellcheck -x scripts/*.sh tests/integration/*.sh
+      - name: Validate policy YAML files
+        run: |
+          python3 -c "
+          import glob, yaml
+          for f in sorted(glob.glob('policies/**/*.yaml', recursive=True)):
+              with open(f, 'r', encoding='utf-8') as fh:
+                  data = yaml.safe_load(fh)
+              assert isinstance(data, dict) and 'version' in data, f'Invalid policy schema in {f}'
+              print(f'Validated {f}')
+          "

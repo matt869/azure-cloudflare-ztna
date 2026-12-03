@@ -1,0 +1,16 @@
+project_name            = "ztna"
+environment             = "staging"
+location                = "eastus2"
+azure_tenant_id         = "00000000-0000-0000-0000-000000000000"
+cloudflare_account_id   = "00000000000000000000000000000000"
+cloudflare_zone_id      = "00000000000000000000000000000000"
+domain                  = "ztna.example.com"
+vnet_address_space      = ["10.50.0.0/16"]
+connector_subnet_prefix = "10.50.1.0/24"
+origin_subnet_prefix    = "10.50.2.0/24"
+connector_count         = 2
+connector_vm_size       = "Standard_B2s"
+origin_vm_size          = "Standard_B2s"
+origin_service_port     = 8080
+enable_entra_idp        = false
+alert_email             = "secops-staging@example.com"

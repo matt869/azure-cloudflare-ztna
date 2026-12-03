@@ -1,0 +1,17 @@
+# Zero Trust Access policy profile for external contractors.
+# Contractors are scoped strictly to the internal portal (never SSH) with shorter TTLs.
+version: "1.0"
+role: contractors
+session_duration: "4h"
+auto_redirect_to_identity: true
+
+allowlist:
+  emails:
+    - "contractor.audit@partner.example.com"
+
+require:
+  countries:
+    - "US"
+    - "CA"
+    - "GB"
+  mfa_required: true

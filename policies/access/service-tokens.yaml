@@ -1,0 +1,10 @@
+# Non-identity Cloudflare Access service tokens for CI/CD and synthetic monitoring.
+# Tokens are attached only to the internal API application (never interactive SSH).
+version: "1.0"
+tokens:
+  - name: "ci-smoke-test"
+    duration: "8760h"
+    description: "GitHub Actions integration test token for /healthz verification"
+  - name: "uptime-monitor"
+    duration: "8760h"
+    description: "Synthetic health-check probe token"

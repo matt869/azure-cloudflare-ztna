@@ -1,0 +1,38 @@
+# Terraform state and local artifacts
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars.json
+!environments/*/terraform.tfvars
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+*.tfplan
+
+# Cloudflared credentials and runtime secrets
+cloudflared/credentials/*.json
+cloudflared/credentials/*.pem
+!cloudflared/credentials/.gitkeep
+*.pem
+*.key
+*.crt
+.env
+.env.*
+
+# Go test cache and binaries
+tests/terraform/terraform-test.test
+coverage.out
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

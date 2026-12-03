@@ -1,0 +1,20 @@
+# Zero Trust Access policy profile for full-time Engineering personnel.
+# Consumed by modules/cloudflare-zero-trust via yamldecode().
+version: "1.0"
+role: engineering
+session_duration: "8h"
+auto_redirect_to_identity: true
+
+allowlist:
+  email_domains:
+    - "corp.example.com"
+
+require:
+  countries:
+    - "US"
+    - "CA"
+    - "GB"
+    - "SG"
+  mfa_required: true
+  device_posture:
+    managed_os: true
