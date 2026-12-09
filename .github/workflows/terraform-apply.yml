@@ -55,8 +55,17 @@ jobs:
       - name: Terraform Init & Validate
         working-directory: environments/${{ env.TARGET_ENV }}
         run: |
-          terraform init -backend=false -input=false
-          terraform validate
+          terraform init -backend=false -input=false -no-color
+          set +e
+          VALIDATE_OUT="$(terraform validate -no-color 2>&1)"
+          RC=$?
+          set -e
+          echo "${VALIDATE_OUT}"
+          if [ "${RC}" -ne 0 ]; then
+            ERR_ONE_LINE="$(printf '%s' "${VALIDATE_OUT}" | tr '\n' ' ' | sed 's/  */ /g')"
+            echo "::error::terraform validate failed: ${ERR_ONE_LINE}"
+            exit "${RC}"
+          fi
 
       - name: Run Go Terraform Validation Tests
         working-directory: tests/terraform
