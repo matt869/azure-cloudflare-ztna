@@ -138,21 +138,21 @@ resource "azurerm_monitor_metric_alert" "connector_high_cpu" {
 }
 
 resource "cloudflare_logpush_job" "access_requests" {
-  count            = var.enable_cloudflare_logpush ? 1 : 0
-  account_id       = var.cloudflare_account_id
-  name             = "${local.name_prefix}-access-requests"
-  dataset          = "access_requests"
-  destination_conf = var.logpush_destination_conf
-  enabled          = true
-  frequency        = "high"
+  count                       = var.enable_cloudflare_logpush ? 1 : 0
+  account_id                  = var.cloudflare_account_id
+  name                        = "${local.name_prefix}-access-requests"
+  dataset                     = "access_requests"
+  destination_conf            = var.logpush_destination_conf
+  enabled                     = true
+  max_upload_interval_seconds = 30
 }
 
 resource "cloudflare_logpush_job" "gateway_http" {
-  count            = var.enable_cloudflare_logpush ? 1 : 0
-  account_id       = var.cloudflare_account_id
-  name             = "${local.name_prefix}-gateway-http"
-  dataset          = "gateway_http"
-  destination_conf = var.logpush_destination_conf
-  enabled          = true
-  frequency        = "high"
+  count                       = var.enable_cloudflare_logpush ? 1 : 0
+  account_id                  = var.cloudflare_account_id
+  name                        = "${local.name_prefix}-gateway-http"
+  dataset                     = "gateway_http"
+  destination_conf            = var.logpush_destination_conf
+  enabled                     = true
+  max_upload_interval_seconds = 30
 }

@@ -49,7 +49,7 @@ resource "cloudflare_zero_trust_tunnel_cloudflared_config" "this" {
   }
 }
 
-resource "cloudflare_zero_trust_tunnel_cloudflared_route" "origin_subnet" {
+resource "cloudflare_zero_trust_tunnel_route" "origin_subnet" {
   account_id = var.cloudflare_account_id
   tunnel_id  = cloudflare_zero_trust_tunnel_cloudflared.this.id
   network    = var.origin_subnet_cidr
