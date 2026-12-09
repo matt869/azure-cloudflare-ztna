@@ -17,10 +17,10 @@ resource "cloudflare_zero_trust_access_group" "engineering" {
   include {
     email_domain = local.effective_email_domains
 
-    dynamic "azure_ad" {
+    dynamic "azure" {
       for_each = var.enable_entra_idp && var.entra_engineering_group_id != "" ? [1] : []
       content {
-        id                   = var.entra_engineering_group_id
+        id                   = [var.entra_engineering_group_id]
         identity_provider_id = cloudflare_zero_trust_access_identity_provider.entra_id[0].id
       }
     }

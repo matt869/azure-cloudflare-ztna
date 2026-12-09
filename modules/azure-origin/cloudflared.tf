@@ -2,6 +2,7 @@ resource "azurerm_key_vault" "this" {
   #checkov:skip=CKV_AZURE_110:Purge protection is enabled in staging/prod and configurable in dev for ephemeral teardown.
   #checkov:skip=CKV_AZURE_42:Soft-delete retention is 7 days; purge protection is enabled in staging/prod.
   #checkov:skip=CKV_AZURE_189:Protected via network_acls default_action=Deny so CI runners can bootstrap secrets without a VNet runner.
+  #checkov:skip=CKV2_AZURE_32:Protected via network_acls default_action=Deny; private endpoint optional when deploying without a self-hosted VNet runner.
   name                       = local.kv_name
   location                   = azurerm_resource_group.this.location
   resource_group_name        = azurerm_resource_group.this.name
